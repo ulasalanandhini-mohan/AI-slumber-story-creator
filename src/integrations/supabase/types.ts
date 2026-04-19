@@ -14,7 +14,113 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      child_profiles: {
+        Row: {
+          age: number | null
+          created_at: string
+          favorite_character: string | null
+          id: string
+          interests: string | null
+          name: string
+          photo_urls: string[] | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          age?: number | null
+          created_at?: string
+          favorite_character?: string | null
+          id?: string
+          interests?: string | null
+          name: string
+          photo_urls?: string[] | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          age?: number | null
+          created_at?: string
+          favorite_character?: string | null
+          id?: string
+          interests?: string | null
+          name?: string
+          photo_urls?: string[] | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      stories: {
+        Row: {
+          child_profile_id: string | null
+          content: string
+          created_at: string
+          id: string
+          title: string
+          today_activity: string | null
+          updated_at: string
+          user_id: string
+          voice_style: string | null
+        }
+        Insert: {
+          child_profile_id?: string | null
+          content: string
+          created_at?: string
+          id?: string
+          title: string
+          today_activity?: string | null
+          updated_at?: string
+          user_id: string
+          voice_style?: string | null
+        }
+        Update: {
+          child_profile_id?: string | null
+          content?: string
+          created_at?: string
+          id?: string
+          title?: string
+          today_activity?: string | null
+          updated_at?: string
+          user_id?: string
+          voice_style?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stories_child_profile_id_fkey"
+            columns: ["child_profile_id"]
+            isOneToOne: false
+            referencedRelation: "child_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

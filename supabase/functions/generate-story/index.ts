@@ -17,6 +17,8 @@ Deno.serve(async (req) => {
       favoriteCharacter = "a brave little explorer",
       todayActivity = "a fun day",
       voiceStyle = "gentle_mom",
+      language = "English",
+      theme = "",
     } = body ?? {};
 
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
@@ -33,22 +35,36 @@ Deno.serve(async (req) => {
       grandma: "cozy grandmother voice, full of warmth and old-fashioned wisdom",
     };
     const tone = voiceTone[voiceStyle] ?? voiceTone.gentle_mom;
+    const themeLine = theme?.trim() ? theme.trim() : `${interests} — woven into a magical bedtime adventure`;
 
     const systemPrompt = `You are DreamNest, a master of magical bedtime stories for children.
-Write a complete, original 3–5 minute bedtime story (around 450-650 words).
-- Calming, dreamy, age-appropriate for the child's age. Absolutely safe content.
-- Personal: weave in the child's name, interests, today's activity, and favorite character naturally.
-- Voice style: ${tone}.
-- Soft ending that invites sleep. No violence, no scary elements.
-- Return JSON with: title (string, magical 3-6 words), story (string, the full narrative with paragraph breaks).`;
 
-    const userPrompt = `Child name: ${childName}
+LANGUAGE LOCK — STRICT:
+- Write the ENTIRE output (title AND story) ONLY in ${language}.
+- Use the native Unicode script of ${language}. Do NOT transliterate.
+- Do NOT mix any other language, English words, or Latin-script words (except proper names the user provided).
+- Every sentence must be in ${language}.
+
+STORY RULES:
+- Length: 300–500 words.
+- Audience age: 4–8 (simple, child-friendly words).
+- Tone: magical, calm, emotional, sleep-friendly. Voice style: ${tone}.
+- Personalize naturally with the child's name, favorite character, today's activity, and theme.
+- Absolutely NO horror, violence, scary themes, or sad endings.
+- End softly to invite sleep, and include a short, gentle moral at the very end (1–2 sentences) in ${language}.
+- Title: creative, 3–6 words, in ${language}.
+
+Return ONLY via the deliver_story tool with fields: title (string, in ${language}) and story (string, in ${language}, with paragraph breaks; moral appended at end).`;
+
+    const userPrompt = `Language: ${language}
+Child name: ${childName}
 Age: ${age}
+Main character: ${favoriteCharacter}
+Theme: ${themeLine}
 Interests: ${interests}
-Favorite character: ${favoriteCharacter}
 What happened today: ${todayActivity}
 
-Create a magical bedtime story.`;
+Write the bedtime story in ${language} only.`;
 
     const aiResp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -122,7 +138,7 @@ Create a magical bedtime story.`;
       story = data?.choices?.[0]?.message?.content ?? "";
     }
 
-    return new Response(JSON.stringify({ title, story }), {
+    return new Response(JSON.stringify({ title, story, language }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {

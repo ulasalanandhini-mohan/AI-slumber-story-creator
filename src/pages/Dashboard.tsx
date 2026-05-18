@@ -243,9 +243,23 @@ const Dashboard = () => {
                 ))}
               </div>
 
-              <Button variant="hero" size="xl" className="mt-7 w-full" onClick={handleGenerate} disabled={generating}>
+              <div className="mt-7 space-y-1.5">
+                <Label htmlFor="lang">Story language</Label>
+                <select
+                  id="lang"
+                  value={language}
+                  onChange={(e) => setLanguage(e.target.value)}
+                  className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                >
+                  {LANGUAGES.map((l) => (
+                    <option key={l} value={l}>{l}</option>
+                  ))}
+                </select>
+              </div>
+
+              <Button variant="hero" size="xl" className="mt-4 w-full" onClick={handleGenerate} disabled={generating}>
                 {generating ? <Loader2 className="animate-spin" /> : <Sparkles />}
-                {generating ? "Weaving the magic…" : "Generate tonight's story"}
+                {generating ? "Weaving the magic…" : `Generate tonight's story in ${language}`}
               </Button>
             </section>
 

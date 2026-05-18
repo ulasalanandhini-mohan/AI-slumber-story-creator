@@ -93,6 +93,8 @@ const Dashboard = () => {
           favoriteCharacter: favoriteCharacter || "a brave dreamer",
           todayActivity: todayActivity || "a wonderful day",
           voiceStyle,
+          language,
+          theme,
         },
       });
       if (error) throw error;

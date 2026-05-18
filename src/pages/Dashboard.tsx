@@ -25,6 +25,12 @@ const VOICES = [
   { id: "grandma", label: "Grandma", emoji: "👵" },
 ];
 
+const LANGUAGES = [
+  "English", "Hindi", "Tamil", "Telugu", "Bengali", "Marathi", "Gujarati",
+  "Kannada", "Malayalam", "Punjabi", "Urdu", "Spanish", "French", "German",
+  "Portuguese", "Italian", "Arabic", "Mandarin Chinese", "Japanese", "Korean",
+];
+
 const Dashboard = () => {
   const { user, loading, signOut } = useAuth();
   const navigate = useNavigate();
@@ -37,6 +43,8 @@ const Dashboard = () => {
   const [todayActivity, setTodayActivity] = useState("");
   const [photos, setPhotos] = useState<string[]>([]);
   const [voiceStyle, setVoiceStyle] = useState("gentle_mom");
+  const [language, setLanguage] = useState("English");
+  const [theme, setTheme] = useState("");
 
   const [generating, setGenerating] = useState(false);
   const [saving, setSaving] = useState(false);

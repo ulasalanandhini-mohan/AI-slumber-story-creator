@@ -25,11 +25,7 @@ const VOICES = [
   { id: "grandma", label: "Grandma", emoji: "👵" },
 ];
 
-const LANGUAGES = [
-  "English", "Hindi", "Tamil", "Telugu", "Bengali", "Marathi", "Gujarati",
-  "Kannada", "Malayalam", "Punjabi", "Urdu", "Spanish", "French", "German",
-  "Portuguese", "Italian", "Arabic", "Mandarin Chinese", "Japanese", "Korean",
-];
+const LANGUAGES = ["English", "Telugu", "Tamil", "Hindi", "Malayalam", "Kannada"];
 
 const Dashboard = () => {
   const { user, loading, signOut } = useAuth();

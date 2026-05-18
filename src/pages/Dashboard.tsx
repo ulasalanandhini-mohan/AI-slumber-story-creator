@@ -25,6 +25,12 @@ const VOICES = [
   { id: "grandma", label: "Grandma", emoji: "👵" },
 ];
 
+const LANGUAGES = [
+  "English", "Hindi", "Tamil", "Telugu", "Bengali", "Marathi", "Gujarati",
+  "Kannada", "Malayalam", "Punjabi", "Urdu", "Spanish", "French", "German",
+  "Portuguese", "Italian", "Arabic", "Mandarin Chinese", "Japanese", "Korean",
+];
+
 const Dashboard = () => {
   const { user, loading, signOut } = useAuth();
   const navigate = useNavigate();
@@ -37,6 +43,8 @@ const Dashboard = () => {
   const [todayActivity, setTodayActivity] = useState("");
   const [photos, setPhotos] = useState<string[]>([]);
   const [voiceStyle, setVoiceStyle] = useState("gentle_mom");
+  const [language, setLanguage] = useState("English");
+  const [theme, setTheme] = useState("");
 
   const [generating, setGenerating] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -85,6 +93,8 @@ const Dashboard = () => {
           favoriteCharacter: favoriteCharacter || "a brave dreamer",
           todayActivity: todayActivity || "a wonderful day",
           voiceStyle,
+          language,
+          theme,
         },
       });
       if (error) throw error;
@@ -183,6 +193,23 @@ const Dashboard = () => {
                 <div className="space-y-1.5 md:col-span-2">
                   <Label htmlFor="fav">Favorite character</Label>
                   <Input id="fav" value={favoriteCharacter} onChange={(e) => setFavoriteCharacter(e.target.value)} placeholder="Luna the bunny" />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="lang">Story language</Label>
+                  <select
+                    id="lang"
+                    value={language}
+                    onChange={(e) => setLanguage(e.target.value)}
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                  >
+                    {LANGUAGES.map((l) => (
+                      <option key={l} value={l}>{l}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="theme">Theme</Label>
+                  <Input id="theme" value={theme} onChange={(e) => setTheme(e.target.value)} placeholder="Friendship in a moonlit forest" />
                 </div>
                 <div className="space-y-1.5 md:col-span-2">
                   <Label htmlFor="act">Today's activity</Label>

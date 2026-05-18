@@ -194,6 +194,23 @@ const Dashboard = () => {
                   <Label htmlFor="fav">Favorite character</Label>
                   <Input id="fav" value={favoriteCharacter} onChange={(e) => setFavoriteCharacter(e.target.value)} placeholder="Luna the bunny" />
                 </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="lang">Story language</Label>
+                  <select
+                    id="lang"
+                    value={language}
+                    onChange={(e) => setLanguage(e.target.value)}
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                  >
+                    {LANGUAGES.map((l) => (
+                      <option key={l} value={l}>{l}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="theme">Theme</Label>
+                  <Input id="theme" value={theme} onChange={(e) => setTheme(e.target.value)} placeholder="Friendship in a moonlit forest" />
+                </div>
                 <div className="space-y-1.5 md:col-span-2">
                   <Label htmlFor="act">Today's activity</Label>
                   <Textarea id="act" value={todayActivity} onChange={(e) => setTodayActivity(e.target.value)} placeholder="We went to the park and saw a butterfly…" rows={3} />

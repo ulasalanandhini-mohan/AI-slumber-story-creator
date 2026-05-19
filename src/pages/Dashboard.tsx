@@ -320,7 +320,20 @@ const Dashboard = () => {
                       <Square /> Stop
                     </Button>
                   )}
-                  <span className="text-xs text-muted-foreground">Narrated in {language}</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => tts.retry()}
+                    disabled={tts.status === "loading"}
+                    aria-label="Retry narration"
+                  >
+                    Retry
+                  </Button>
+                  <span className="text-xs text-muted-foreground">
+                    {tts.status === "loading"
+                      ? `Preparing ${language} voice…`
+                      : `Narrated in ${language}${tts.engine === "cloud" ? " (cloud voice)" : ""}`}
+                  </span>
                 </div>
               </section>
             )}

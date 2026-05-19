@@ -26,7 +26,7 @@ const VOICES = [
   { id: "grandma", label: "Grandma", emoji: "👵" },
 ];
 
-const LANGUAGES = ["English", "Telugu", "Tamil", "Hindi", "Malayalam", "Kannada"];
+const LANGUAGES = ["English", "Telugu", "Tamil", "Hindi", "Malayalam", "Kannada", "Bengali"];
 
 const Dashboard = () => {
   const { user, loading, signOut } = useAuth();
@@ -131,8 +131,7 @@ const Dashboard = () => {
     }
   };
 
-  const narrate = (text: string, id: string | null) => {
-    // If already playing this item, toggle pause/resume
+  const narrate = async (text: string, id: string | null) => {
     if (playingId === id && tts.status === "playing") {
       tts.pause();
       return;
@@ -141,15 +140,12 @@ const Dashboard = () => {
       tts.resume();
       return;
     }
-    const res = tts.play(text, language);
-    if (!res.ok) {
-      toast.error("Your browser doesn't support speech synthesis");
-      return;
-    }
-    if (!res.hasVoice) {
-      toast.message(`No installed ${language} voice — using closest available.`);
-    }
     setPlayingId(id);
+    const res = await tts.play(text, language);
+    if (!res.ok) {
+      toast.error(`Couldn't narrate in ${language}. ${res.error ?? ""}`.trim());
+      setPlayingId(null);
+    }
   };
 
   const stopNarration = () => {

@@ -131,10 +131,34 @@ const Dashboard = () => {
     }
   };
 
-  const handlePlayAudio = (id: string) => {
-    // Placeholder for TTS playback
-    setPlayingId(playingId === id ? null : id);
-    toast.message(playingId === id ? "Paused" : "Playing… (audio TTS coming soon)");
+  const narrate = (text: string, id: string | null) => {
+    // If already playing this item, toggle pause/resume
+    if (playingId === id && tts.status === "playing") {
+      tts.pause();
+      return;
+    }
+    if (playingId === id && tts.status === "paused") {
+      tts.resume();
+      return;
+    }
+    const res = tts.play(text, language);
+    if (!res.ok) {
+      toast.error("Your browser doesn't support speech synthesis");
+      return;
+    }
+    if (!res.hasVoice) {
+      toast.message(`No installed ${language} voice — using closest available.`);
+    }
+    setPlayingId(id);
+  };
+
+  const stopNarration = () => {
+    tts.stop();
+    setPlayingId(null);
+  };
+
+  const handlePlayAudio = (id: string, content: string) => {
+    narrate(content, id);
   };
 
   if (loading || !user) {

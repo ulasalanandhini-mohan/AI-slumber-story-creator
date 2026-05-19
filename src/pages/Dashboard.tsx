@@ -9,7 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Logo } from "@/components/Logo";
 import { Starfield } from "@/components/Starfield";
 import { toast } from "sonner";
-import { BookOpen, Loader2, LogOut, Mic2, Play, Save, Sparkles, Upload, User as UserIcon, Pause } from "lucide-react";
+import { BookOpen, Loader2, LogOut, Mic2, Play, Save, Sparkles, Square, Upload, User as UserIcon, Pause } from "lucide-react";
+import { useTTS } from "@/hooks/useTTS";
 
 type Story = {
   id: string;
@@ -47,6 +48,7 @@ const Dashboard = () => {
   const [currentStory, setCurrentStory] = useState<{ title: string; content: string } | null>(null);
   const [stories, setStories] = useState<Story[]>([]);
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const tts = useTTS();
 
   useEffect(() => {
     if (!loading && !user) navigate("/auth", { replace: true });
@@ -129,10 +131,34 @@ const Dashboard = () => {
     }
   };
 
-  const handlePlayAudio = (id: string) => {
-    // Placeholder for TTS playback
-    setPlayingId(playingId === id ? null : id);
-    toast.message(playingId === id ? "Paused" : "Playing… (audio TTS coming soon)");
+  const narrate = (text: string, id: string | null) => {
+    // If already playing this item, toggle pause/resume
+    if (playingId === id && tts.status === "playing") {
+      tts.pause();
+      return;
+    }
+    if (playingId === id && tts.status === "paused") {
+      tts.resume();
+      return;
+    }
+    const res = tts.play(text, language);
+    if (!res.ok) {
+      toast.error("Your browser doesn't support speech synthesis");
+      return;
+    }
+    if (!res.hasVoice) {
+      toast.message(`No installed ${language} voice — using closest available.`);
+    }
+    setPlayingId(id);
+  };
+
+  const stopNarration = () => {
+    tts.stop();
+    setPlayingId(null);
+  };
+
+  const handlePlayAudio = (id: string, content: string) => {
+    narrate(content, id);
   };
 
   if (loading || !user) {
@@ -278,11 +304,27 @@ const Dashboard = () => {
                 <div className="mt-5 max-h-96 overflow-y-auto whitespace-pre-wrap text-foreground/90 leading-relaxed">
                   {currentStory.content}
                 </div>
-                <div className="mt-5 flex items-center gap-3">
-                  <Button variant="glass" size="sm">
-                    <Play /> Play audio (preview)
-                  </Button>
-                  <span className="text-xs text-muted-foreground">Audio narration coming soon</span>
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  {playingId === "current" && tts.status === "playing" ? (
+                    <Button variant="glass" size="sm" onClick={() => narrate(currentStory.content, "current")}>
+                      <Pause /> Pause
+                    </Button>
+                  ) : playingId === "current" && tts.status === "paused" ? (
+                    <Button variant="glass" size="sm" onClick={() => narrate(currentStory.content, "current")}>
+                      <Play /> Resume
+                    </Button>
+                  ) : (
+                    <Button variant="glass" size="sm" onClick={() => narrate(currentStory.content, "current")} disabled={tts.status === "loading"}>
+                      {tts.status === "loading" && playingId === "current" ? <Loader2 className="animate-spin" /> : <Play />}
+                      Play audio
+                    </Button>
+                  )}
+                  {playingId === "current" && (
+                    <Button variant="ghost" size="sm" onClick={stopNarration}>
+                      <Square /> Stop
+                    </Button>
+                  )}
+                  <span className="text-xs text-muted-foreground">Narrated in {language}</span>
                 </div>
               </section>
             )}
@@ -310,7 +352,7 @@ const Dashboard = () => {
                             {new Date(s.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · {VOICES.find((v) => v.id === s.voice_style)?.label ?? "Voice"}
                           </div>
                         </div>
-                        <Button variant="ghost" size="icon" onClick={() => handlePlayAudio(s.id)} aria-label="Play story">
+                        <Button variant="ghost" size="icon" onClick={() => handlePlayAudio(s.id, s.content)} aria-label="Play story">
                           {playingId === s.id ? <Pause /> : <Play />}
                         </Button>
                       </div>

@@ -352,7 +352,7 @@ const Dashboard = () => {
                             {new Date(s.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })} · {VOICES.find((v) => v.id === s.voice_style)?.label ?? "Voice"}
                           </div>
                         </div>
-                        <Button variant="ghost" size="icon" onClick={() => handlePlayAudio(s.id)} aria-label="Play story">
+                        <Button variant="ghost" size="icon" onClick={() => handlePlayAudio(s.id, s.content)} aria-label="Play story">
                           {playingId === s.id ? <Pause /> : <Play />}
                         </Button>
                       </div>

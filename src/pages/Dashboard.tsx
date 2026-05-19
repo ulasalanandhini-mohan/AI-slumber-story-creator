@@ -48,6 +48,7 @@ const Dashboard = () => {
   const [currentStory, setCurrentStory] = useState<{ title: string; content: string } | null>(null);
   const [stories, setStories] = useState<Story[]>([]);
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const tts = useTTS();
 
   useEffect(() => {
     if (!loading && !user) navigate("/auth", { replace: true });

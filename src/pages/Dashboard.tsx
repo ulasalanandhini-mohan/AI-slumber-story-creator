@@ -9,7 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Logo } from "@/components/Logo";
 import { Starfield } from "@/components/Starfield";
 import { toast } from "sonner";
-import { BookOpen, Loader2, LogOut, Mic2, Play, Save, Sparkles, Upload, User as UserIcon, Pause } from "lucide-react";
+import { BookOpen, Loader2, LogOut, Mic2, Play, Save, Sparkles, Square, Upload, User as UserIcon, Pause } from "lucide-react";
+import { useTTS } from "@/hooks/useTTS";
 
 type Story = {
   id: string;

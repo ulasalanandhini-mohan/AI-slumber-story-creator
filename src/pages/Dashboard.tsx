@@ -304,11 +304,27 @@ const Dashboard = () => {
                 <div className="mt-5 max-h-96 overflow-y-auto whitespace-pre-wrap text-foreground/90 leading-relaxed">
                   {currentStory.content}
                 </div>
-                <div className="mt-5 flex items-center gap-3">
-                  <Button variant="glass" size="sm">
-                    <Play /> Play audio (preview)
-                  </Button>
-                  <span className="text-xs text-muted-foreground">Audio narration coming soon</span>
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  {playingId === "current" && tts.status === "playing" ? (
+                    <Button variant="glass" size="sm" onClick={() => narrate(currentStory.content, "current")}>
+                      <Pause /> Pause
+                    </Button>
+                  ) : playingId === "current" && tts.status === "paused" ? (
+                    <Button variant="glass" size="sm" onClick={() => narrate(currentStory.content, "current")}>
+                      <Play /> Resume
+                    </Button>
+                  ) : (
+                    <Button variant="glass" size="sm" onClick={() => narrate(currentStory.content, "current")} disabled={tts.status === "loading"}>
+                      {tts.status === "loading" && playingId === "current" ? <Loader2 className="animate-spin" /> : <Play />}
+                      Play audio
+                    </Button>
+                  )}
+                  {playingId === "current" && (
+                    <Button variant="ghost" size="sm" onClick={stopNarration}>
+                      <Square /> Stop
+                    </Button>
+                  )}
+                  <span className="text-xs text-muted-foreground">Narrated in {language}</span>
                 </div>
               </section>
             )}
